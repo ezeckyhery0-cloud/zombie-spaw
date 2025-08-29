@@ -1,0 +1,13 @@
+local spawns = script.Parent
+local spawn_time = 10
+-- spawn is a function so you should use "_" between spawn and time
+
+while true do
+    wait(10)
+    for _, spawned in pairs(spawns:GetChildren()) do
+       if spawned:IsA("BasePart") then
+          local ZombieCopy = game.ReplicatedStorage("Zombie"):Clone()
+          ZombieCopy.Parent = game.Workspace
+          ZombieCopy.HumanoidRootPart.CFrame = CFrame.new(spawned.Position+Vector3.new(0,3,0))
+       end
+    end
